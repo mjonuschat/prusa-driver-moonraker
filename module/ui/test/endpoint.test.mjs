@@ -15,6 +15,7 @@ const form = {
   unitUid: '',
   vendor: '',
   model: '',
+  apiKey: '',
 };
 
 await test('a new endpoint is created only if its name is unused', () => {
@@ -71,4 +72,12 @@ await test('an at sign after the host is not a user name', () => {
     assert.equal(hasCredentials(address), false, address);
     assert.equal(looksLikeAddress(address), true, address);
   }
+});
+
+await test('an API key is sent as the api_key option only when one is typed', () => {
+  assert.equal('api_key' in endpointWrite(form).body.options, false);
+  assert.equal(
+    endpointWrite({ ...form, apiKey: '  k3y  ' }).body.options.api_key,
+    'k3y',
+  );
 });
