@@ -15,7 +15,7 @@ refusal. Name the route and the setting key, never a function or a file.
 
 ### Fixed
 
-- Moonraker: the server reconnects to a printer after Klipper restarts, and its readings update again. Before, the printer stayed connected but its temperatures and state stopped updating.
+- Moonraker: after `RESTART` or `FIRMWARE_RESTART` (including Reset printer and Restart printer on the printer's page), the printer reads Busy while Klipper starts, then goes back to its print state and keeps reporting temperatures and progress. If Klipper comes back with a different set of objects, the module reconnects to pick them up.
 
 ## 0.1.0 - 2026-11-20
 

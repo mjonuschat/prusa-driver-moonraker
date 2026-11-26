@@ -45,6 +45,17 @@ const notifySpoolmanStatusChanged = "notify_spoolman_status_changed"
 // Spoolman spool changes. Its first param carries spool_id, a number or null.
 const notifyActiveSpoolSet = "notify_active_spool_set"
 
+// The notifications Moonraker sends when its own link to Klipper changes. A
+// RESTART or FIRMWARE_RESTART ends that link while the websocket to Moonraker
+// stays open: Moonraker answers the restart with "ok", sends
+// notify_klippy_disconnected and drops every object subscription, and Klipper
+// then starts again. A client has to subscribe again once Klipper is back.
+const (
+	notifyKlippyDisconnected = "notify_klippy_disconnected"
+	notifyKlippyReady        = "notify_klippy_ready"
+	notifyKlippyShutdown     = "notify_klippy_shutdown"
+)
+
 // notifyFilelistChanged is the notification Moonraker sends when a file or
 // folder under a root changes.
 const notifyFilelistChanged = "notify_filelist_changed"
@@ -55,11 +66,6 @@ const gcodesRoot = "gcodes"
 // notifyStatusUpdate is the notification a subscription arrives as. Its params
 // are the changed status and the Klipper event time, in that order.
 const notifyStatusUpdate = "notify_status_update"
-
-// notifyKlippyDisconnected says Klippy went away, which a restart does.
-// Moonraker drops the client's subscriptions then and leaves the websocket
-// open, so the session ends and the host redials.
-const notifyKlippyDisconnected = "notify_klippy_disconnected"
 
 // The Klipper objects this dialect reads. Each one is a section in the
 // machine's own configuration, so a machine that has not got the section does
