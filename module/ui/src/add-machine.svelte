@@ -186,6 +186,7 @@
       unitUid: '',
       vendor: '',
       model: '',
+      apiKey: '',
     };
     touchedName = false;
     created = undefined;
