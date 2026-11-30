@@ -426,7 +426,6 @@ const (
 	optionUnitUID = "unit_uid"
 	optionAPIKey  = "api_key"
 
-	// apiKeyHeader is where Moonraker reads an API key.
 	apiKeyHeader = "X-Api-Key"
 
 	// defaultVendor is the vendor of a machine that names none.
@@ -498,7 +497,6 @@ func decodeResult(method string, result json.RawMessage, into any) error {
 	return nil
 }
 
-// apiKeyHeaders is the header that carries key, or nil when there is none.
 func apiKeyHeaders(key string) http.Header {
 	if key == "" {
 		return nil

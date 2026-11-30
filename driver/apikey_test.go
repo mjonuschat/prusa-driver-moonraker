@@ -14,7 +14,6 @@ import (
 
 const testAPIKey = "secret-0123456789abcdef"
 
-// connectWithKey dials machine with the endpoint option api_key set to key.
 func connectWithKey(t *testing.T, machine *moonrakersim.Host, key string) (connectorapi.Session, error) {
 	t.Helper()
 

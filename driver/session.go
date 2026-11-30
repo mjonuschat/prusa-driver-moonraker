@@ -136,9 +136,7 @@ type Session struct {
 	httpBase string
 	fetch    *fetcher
 	// upload sends files, which a client with a timeout would cut short.
-	upload *http.Client
-	// apiKey is the endpoint's api_key, sent on every HTTP request. Empty
-	// sends none.
+	upload  *http.Client
 	apiKey  string
 	sending atomic.Bool
 

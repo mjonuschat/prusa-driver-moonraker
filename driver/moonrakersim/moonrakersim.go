@@ -836,8 +836,6 @@ func orElse(value, fallback string) string {
 	return value
 }
 
-// requireKey answers 401 to a request whose X-Api-Key is not key. An empty key
-// lets every request through.
 func requireKey(key string, next http.Handler) http.Handler {
 	if key == "" {
 		return next
